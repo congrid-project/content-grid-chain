@@ -139,6 +139,8 @@ RPC 地址、genesis 和 seed peer 等网络专属信息，应以网络运营方
 
 配置、密钥、手续费和健康检查见 [verifierd 指南](docs/verifierd-zh.md)。容器化的节点与 Verifier 组合部署见 [Docker Operator 指南](docs/docker-operator-zh.md)。
 
+Windows 用户可使用[离线安装器和原生 verifier 控制面板](docs/verifier-windows-zh.md)。
+
 ### 运行全节点或共识验证人
 
 接入公开网络时，应使用官方二进制、genesis 和 peer 列表。[生产运行手册](docs/runbook-zh.md)包含节点健康检查和故障处理，[启动清单](docs/launch-checklist-zh.md)说明发布前的验收要求。共识验证人在创世期通过标准 Cosmos `gentx` 流程加入，网络启动后则使用 `tx staking create-validator`。

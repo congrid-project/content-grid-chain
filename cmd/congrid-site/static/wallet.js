@@ -656,6 +656,9 @@ function bindPublisherRegisterForms() {
           },
         };
         const txHash = await submitTx([msg], 220000);
+        if (typeof window.congridTrackEvent === "function") {
+          window.congridTrackEvent("publisher_registered", { domain, tx_hash: txHash }, "register");
+        }
         showFlash(t("Registration submitted; verifier confirmation pending. Tx: {0}", txHash), false, form);
       } catch (err) {
         console.error("Wallet Action Error:", err);

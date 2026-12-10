@@ -240,6 +240,9 @@
     if (walletRegisterReferrerInput) walletRegisterReferrerInput.value = referrer;
     commandWrap.hidden = false;
     snippetWrap.hidden = false;
+    if (typeof window.congridTrackEvent === "function") {
+      window.congridTrackEvent("publisher_snippet_generated", { domain }, "lead");
+    }
   });
 })();
 </script>

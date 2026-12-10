@@ -1904,5 +1904,137 @@
   "Title": {
     "zh": "标题",
     "fr": "Titre"
+  },
+  "Grow Your Independent Website — Congrid Publisher Network": {
+    "zh": "助力独立网站增长 — Congrid 发布者发现网络",
+    "fr": "Développez votre site indépendant — Réseau d’éditeurs Congrid"
+  },
+  "Join Congrid's open publisher discovery network. Place a lightweight HTML member badge on your homepage and reach relevant readers on related independent websites.": {
+    "zh": "加入 Congrid 开放式发布者发现网络。在首页放置轻量级 HTML 成员徽章，让相关独立网站的读者发现您的内容。",
+    "fr": "Rejoignez le réseau ouvert de découverte d’éditeurs Congrid. Ajoutez un badge HTML léger sur votre page d’accueil et touchez des lecteurs pertinents sur des sites indépendants similaires."
+  },
+  "Open Website Discovery Network": {
+    "zh": "开放式网站发现网络",
+    "fr": "Réseau ouvert de découverte de sites"
+  },
+  "Grow your independent website with content-matched reader discovery": {
+    "zh": "通过内容匹配的读者发现，让独立网站自然增长",
+    "fr": "Développez votre site indépendant grâce à la découverte par affinité de contenu"
+  },
+  "Congrid connects independent blogs, publications, and niche websites through shared recommendation modules. Register your domain with zero registration fee and reach readers already interested in your topic.": {
+    "zh": "Congrid 通过共享推荐模块连接独立博客、专栏与垂直网站。零注册费接入域名，触达对您的主题真正感兴趣的读者。",
+    "fr": "Congrid relie les blogs indépendants, publications et sites spécialisés via des modules de recommandation partagés. Enregistrez votre domaine sans frais d’inscription et touchez des lecteurs déjà intéressés par votre thématique."
+  },
+  "Register your website →": {
+    "zh": "立即注册您的网站 →",
+    "fr": "Enregistrer votre site →"
+  },
+  "How it works": {
+    "zh": "工作原理",
+    "fr": "Comment ça marche"
+  },
+  "Reach relevant readers": {
+    "zh": "触达精准读者",
+    "fr": "Touchez des lecteurs pertinents"
+  },
+  "Content similarity matching pairs your website with related member sites so readers discover you alongside topics they already care about.": {
+    "zh": "基于内容相似度将您的网站与相关成员站点匹配，让读者在浏览感兴趣主题时自然发现您的网站。",
+    "fr": "La mise en relation par similarité de contenu associe votre site à des sites membres connexes afin que les lecteurs vous découvrent sur des sujets qui les intéressent déjà."
+  },
+  "Lightweight HTML integration": {
+    "zh": "轻量级 HTML 接入",
+    "fr": "Intégration HTML légère"
+  },
+  "Place a clean SVG member badge and plain HTML recommendation links on your homepage. No heavy third-party ad scripts or popups.": {
+    "zh": "仅需在首页添加简洁的 SVG 成员徽章与纯 HTML 推荐链接，无需臃肿的第三方广告脚本或弹窗。",
+    "fr": "Ajoutez simplement un badge SVG épuré et des liens HTML de recommandation sur votre page d’accueil, sans scripts publicitaires lourds ni pop-ups."
+  },
+  "Zero registration fee": {
+    "zh": "零注册费",
+    "fr": "Zéro frais d’inscription"
+  },
+  "Built for independent publishers and bloggers. Join an open cross-discovery network with no ad-network middlemen.": {
+    "zh": "专为独立站长与博主打造，加入开放式互推发现网络，摆脱传统广告联盟中间商。",
+    "fr": "Conçu pour les éditeurs et blogueurs indépendants. Rejoignez un réseau ouvert de découverte croisée sans intermédiaires publicitaires."
+  },
+  "How it works in 3 simple steps": {
+    "zh": "三步轻松接入",
+    "fr": "Comment ça marche en 3 étapes simples"
+  },
+  "1. Generate your embed snippet": {
+    "zh": "1. 生成嵌入代码",
+    "fr": "1. Générez votre extrait HTML"
+  },
+  "Visit the publisher onboarding page and enter your website domain to generate your lightweight HTML member badge snippet.": {
+    "zh": "前往发布者接入页面并输入您的网站域名，即可生成轻量级 HTML 成员徽章代码。",
+    "fr": "Rendez-vous sur la page d’inscription éditeur et saisissez votre domaine pour générer votre extrait HTML de badge membre."
+  },
+  "2. Add the badge to your homepage": {
+    "zh": "2. 在首页放置徽章",
+    "fr": "2. Ajoutez le badge sur votre page d’accueil"
+  },
+  "Place the static SVG badge and recommendation block on your homepage so the network can verify domain ownership automatically.": {
+    "zh": "将静态 SVG 徽章与推荐模块添加到网站首页，以便网络自动验证域名归属。",
+    "fr": "Placez le badge SVG statique et le bloc de recommandation sur votre page d’accueil afin que le réseau vérifie automatiquement la propriété du domaine."
+  },
+  "3. Get discovered on related sites": {
+    "zh": "3. 在相关站点获得推荐曝光",
+    "fr": "3. Soyez découvert sur des sites similaires"
+  },
+  "Once verified, your site is indexed by homepage content similarity and becomes eligible to appear on related member websites.": {
+    "zh": "验证通过后，您的网站将按首页内容相似度建立索引，并有机会出现在相关成员网站的推荐模块中。",
+    "fr": "Une fois vérifié, votre site est indexé selon la similarité de son contenu et devient éligible pour apparaître sur des sites membres connexes."
+  },
+  "Frequently asked questions": {
+    "zh": "常见问题",
+    "fr": "Questions fréquentes"
+  },
+  "Who is Congrid built for?": {
+    "zh": "Congrid 适合哪些网站？",
+    "fr": "À qui s’adresse Congrid ?"
+  },
+  "Independent blogs, technical publications, newsletters, and niche content websites looking for organic reader discovery beyond search engines.": {
+    "zh": "适合希望在搜索引擎之外获取自然读者发现的独立博客、技术专栏、Newsletter 以及垂直内容网站。",
+    "fr": "Aux blogs indépendants, publications techniques, newsletters et sites de niche cherchant une découverte organique au-delà des moteurs de recherche."
+  },
+  "Will the badge slow down my site?": {
+    "zh": "放置徽章会拖慢网站速度吗？",
+    "fr": "Le badge ralentira-t-il mon site ?"
+  },
+  "No. The member badge is a tiny static 32×32 SVG image paired with standard HTML links using rel=\"nofollow\".": {
+    "zh": "不会。成员徽章仅是一张极小的静态 32×32 SVG 图标，搭配带 rel=\"nofollow\" 的标准 HTML 链接。",
+    "fr": "Non. Le badge membre est une petite image SVG statique 32×32 accompagnée de liens HTML standard avec rel=\"nofollow\"."
+  },
+  "How much does it cost to join?": {
+    "zh": "加入需要多少费用？",
+    "fr": "Combien coûte l’inscription ?"
+  },
+  "Registering your domain as a publisher has zero registration fee.": {
+    "zh": "注册域名成为发布者无需任何注册费用。",
+    "fr": "L’enregistrement de votre domaine en tant qu’éditeur est sans frais d’inscription."
+  },
+  "How are websites matched?": {
+    "zh": "网站之间如何匹配推荐？",
+    "fr": "Comment les sites sont-ils mis en relation ?"
+  },
+  "Member sites are matched by homepage content similarity so recommendations stay genuinely relevant to your audience.": {
+    "zh": "成员站点根据首页内容相似度进行匹配，确保推荐结果与您的目标读者真正相关。",
+    "fr": "Les sites membres sont associés selon la similarité du contenu de leur page d’accueil afin que les recommandations restent réellement pertinentes."
+  },
+  "Ready to connect your website with new readers?": {
+    "zh": "准备好让更多新读者发现您的网站了吗？",
+    "fr": "Prêt à connecter votre site à de nouveaux lecteurs ?"
+  },
+  "Start publisher onboarding in minutes with a lightweight homepage badge and zero registration fee.": {
+    "zh": "几分钟即可完成发布者接入，轻量级首页徽章、零注册费。",
+    "fr": "Démarrez l’inscription éditeur en quelques minutes avec un badge léger et zéro frais d’inscription."
+  },
+  "Start publisher onboarding →": {
+    "zh": "开始发布者接入 →",
+    "fr": "Commencer l’inscription éditeur →"
+  },
+  "Read the publisher guide": {
+    "zh": "阅读发布者指南",
+    "fr": "Lire le guide éditeur"
   }
 }

@@ -7,7 +7,9 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
+	"syscall"
 	"time"
 
 	registryoffchain "content-grid-chain/offchain/registry"
@@ -16,8 +18,12 @@ import (
 func main() {
 	var cfgPath string
 	var once bool
+	var stopFile string
+	var checkConfig bool
 	flag.StringVar(&cfgPath, "config", defaultConfigPath(), "path to verifierd config json")
 	flag.BoolVar(&once, "once", false, "run one poll iteration and wait for any started assignments to finish")
+	flag.StringVar(&stopFile, "stop-file", "", "cancel gracefully when this file is created (desktop controller)")
+	flag.BoolVar(&checkConfig, "check-config", false, "validate config and exit without connecting or submitting transactions")
 	flag.Parse()
 
 	cfg, err := loadConfig(cfgPath)
@@ -26,6 +32,10 @@ func main() {
 	}
 	if err := cfg.Validate(); err != nil {
 		log.Fatalf("invalid config: %v", err)
+	}
+	if checkConfig {
+		log.Print("configuration valid")
+		return
 	}
 
 	client, err := NewChainClient(cfg.GRPCAddr)
@@ -44,7 +54,11 @@ func main() {
 		HTTPClient: &http.Client{Timeout: time.Duration(cfg.Drand.RequestTimeoutSec) * time.Second},
 	}
 
-	ctx := context.Background()
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+	if stopFile != "" {
+		go watchStopFile(ctx, stopFile, cancel)
+	}
 	if once {
 		if err := agent.PollOnce(ctx); err != nil {
 			log.Fatalf("poll failed: %v", err)
@@ -58,6 +72,7 @@ func main() {
 		Handler:           healthRoutes(cfg, health, agent),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
+	defer healthServer.Close()
 	go func() {
 		log.Printf("verifierd health listening on %s", cfg.ListenAddr)
 		if err := healthServer.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
@@ -78,6 +93,8 @@ func main() {
 		}
 		select {
 		case <-ctx.Done():
+			log.Print("verifierd stopping; preserving pending reveal state")
+			agent.Wait()
 			return
 		case <-ticker.C:
 		}

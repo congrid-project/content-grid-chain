@@ -74,6 +74,8 @@ drand 的链上参数、严格验签、指定 round 算法及 feegrant 建议见
 
 ## 运行
 
+Windows 二进制、离线安装器和原生状态控制 GUI，见 [Windows Verifier 指南](verifier-windows-zh.md)。
+
 ### 一键脚本（Linux/macOS，无 Docker）
 
 脚本会在本机完成构建、key 检查/导入、配置生成和启动：

@@ -68,6 +68,9 @@ For unattended container deployments with `keyring_backend=file`, set `submit.ke
 
 ## Run
 
+For Windows binaries, the offline installer and the native status/control GUI,
+see [Windows Verifier](verifier-windows.md).
+
 One immediate poll (and wait for any started assignment windows):
 
 ```bash

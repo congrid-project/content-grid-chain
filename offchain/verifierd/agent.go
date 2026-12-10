@@ -405,6 +405,7 @@ func (a *Agent) execTxWithRetry(ctx context.Context, args []string, maxAttempts 
 	var lastErr error
 	for attempt := 0; attempt < maxAttempts; attempt++ {
 		cmd := exec.CommandContext(ctx, a.Cfg.Submit.Binary, args...)
+		hideCommand(cmd)
 		if err := a.attachKeyringPassphrase(cmd); err != nil {
 			return nil, "", err
 		}
@@ -561,6 +562,7 @@ func (a *Agent) waitTxIncluded(ctx context.Context, txHash string) error {
 	}
 
 	cmd := exec.CommandContext(ctx, a.Cfg.Submit.Binary, args...)
+	hideCommand(cmd)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
 		return fmt.Errorf("wait-tx failed: %w: %s", err, string(out))

@@ -34,6 +34,13 @@ type server struct {
 	slotStore SlotStore
 	walletCfg WalletConfig
 	regCfg    PublisherRegisterConfig
+	adsCfg    GoogleAdsConfig
+}
+
+type GoogleAdsConfig struct {
+	TagID         string `json:"tag_id,omitempty"`
+	LeadLabel     string `json:"lead_label,omitempty"`
+	RegisterLabel string `json:"register_label,omitempty"`
 }
 
 func main() {
@@ -79,6 +86,10 @@ func main() {
 		slotsUnitSeconds = flag.Int64("slot-unit-seconds", 7*24*60*60, "slot billing unit in seconds")
 		slotsMinDuration = flag.Int64("slot-min-duration-seconds", 7*24*60*60, "minimum slot lease duration in seconds")
 		slotsMaxDuration = flag.Int64("slot-max-duration-seconds", 90*24*60*60, "maximum slot lease duration in seconds")
+
+		googleAdsID            = flag.String("google-ads-id", envOrDefault("CONGRID_GOOGLE_ADS_ID", "AW-18517274722"), "Google Ads tag ID (e.g. AW-18517274722)")
+		googleAdsLeadLabel     = flag.String("google-ads-lead-label", os.Getenv("CONGRID_GOOGLE_ADS_LEAD_LABEL"), "optional Google Ads conversion label for publisher lead/snippet events")
+		googleAdsRegisterLabel = flag.String("google-ads-register-label", os.Getenv("CONGRID_GOOGLE_ADS_REGISTER_LABEL"), "optional Google Ads conversion label for completed publisher registrations")
 	)
 	flag.Parse()
 
@@ -186,6 +197,11 @@ func main() {
 		slotStore: slotStore,
 		walletCfg: walletCfg,
 		regCfg:    regCfg,
+		adsCfg: GoogleAdsConfig{
+			TagID:         strings.TrimSpace(*googleAdsID),
+			LeadLabel:     strings.TrimSpace(*googleAdsLeadLabel),
+			RegisterLabel: strings.TrimSpace(*googleAdsRegisterLabel),
+		},
 	}
 	cms, err := newCMSApp(s, cmsStore, *baseURL)
 	if err != nil {
@@ -210,6 +226,7 @@ func main() {
 		mux.Handle(walletRESTProxyPath+"/", walletRESTProxy)
 	}
 	mux.HandleFunc("GET /{$}", s.handleHome(*baseURL))
+	mux.HandleFunc("GET /for-publishers", s.handleForPublishers(*baseURL))
 	mux.HandleFunc("GET /publishers", s.handlePublishers(*baseURL))
 	mux.HandleFunc("POST /publishers/verify", s.handlePublisherVerify())
 	mux.HandleFunc("POST /publishers/register", s.handlePublisherRegister(*baseURL))
@@ -446,6 +463,7 @@ func (s *server) renderStatus(w http.ResponseWriter, r *http.Request, name strin
 
 type pageData struct {
 	NoIndex          bool
+	MinimalNav       bool
 	RawMetadata      bool
 	ContentLanguage  string
 	CanonicalURL     string
@@ -461,6 +479,7 @@ type pageData struct {
 	NowYear          int
 	Flash            string
 	WalletConfig     WalletConfig
+	GoogleAds        GoogleAdsConfig
 }
 
 type PublisherRegisterConfig struct {
@@ -608,6 +627,22 @@ func (s *server) handleHome(baseURL string) http.HandlerFunc {
 			Path:         r.URL.Path,
 			NowYear:      time.Now().Year(),
 			WalletConfig: s.walletCfg,
+			GoogleAds:    s.adsCfg,
+		})
+	}
+}
+
+func (s *server) handleForPublishers(baseURL string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		s.render(w, r, "for-publishers.html", pageData{
+			MinimalNav:   true,
+			Title:        "Grow Your Independent Website — Congrid Publisher Network",
+			Description:  "Join Congrid's open publisher discovery network. Place a lightweight HTML member badge on your homepage and reach relevant readers on related independent websites.",
+			BaseURL:      baseURL,
+			Path:         r.URL.Path,
+			NowYear:      time.Now().Year(),
+			WalletConfig: s.walletCfg,
+			GoogleAds:    s.adsCfg,
 		})
 	}
 }
@@ -621,6 +656,7 @@ func (s *server) handlePublishers(baseURL string) http.HandlerFunc {
 			Path:         r.URL.Path,
 			NowYear:      time.Now().Year(),
 			WalletConfig: s.walletCfg,
+			GoogleAds:    s.adsCfg,
 		})
 	}
 }

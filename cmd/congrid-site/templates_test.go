@@ -193,4 +193,45 @@ func TestPublisherWalletEncodesReferrerAsProtoFieldSix(t *testing.T) {
 	require.Contains(t, source, "referrer,\n")
 	require.Contains(t, source, `fetch("/publishers/verify"`)
 	require.Contains(t, source, `wallet: state.address`)
+	require.Contains(t, source, `window.congridTrackEvent("publisher_registered"`)
+}
+
+func TestForPublishersLandingPageIsAdsCompliantAndTracksConversions(t *testing.T) {
+	templates, err := buildPageTemplates(siteFS)
+	require.NoError(t, err)
+
+	srv := &server{
+		templates: templates,
+		adsCfg: GoogleAdsConfig{
+			TagID:         "AW-18517274722",
+			LeadLabel:     "lead_abc123",
+			RegisterLabel: "reg_xyz789",
+		},
+	}
+
+	recorder := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodGet, "/for-publishers", nil)
+	srv.handleForPublishers("https://congrid.net")(recorder, request)
+
+	require.Equal(t, http.StatusOK, recorder.Code)
+	body := recorder.Body.String()
+	lower := strings.ToLower(body)
+
+	// Minimal navigation omits Airdrop and Verifiers for Google Ads compliance.
+	require.NotContains(t, body, `href="/airdrop"`)
+	require.NotContains(t, body, `href="/verifiers"`)
+	require.Contains(t, body, `href="/publishers"`)
+
+	// Copy avoids restricted cryptocurrency/airdrop terminology.
+	require.NotContains(t, lower, "airdrop")
+	require.NotContains(t, lower, "token reward")
+	require.NotContains(t, lower, "crypto")
+	require.NotContains(t, lower, "staking")
+
+	// Google Ads tag and conversion helper are configured.
+	require.Contains(t, body, "https://www.googletagmanager.com/gtag/js?id=AW-18517274722")
+	require.Contains(t, body, "leadLabel: 'lead_abc123'")
+	require.Contains(t, body, "registerLabel: 'reg_xyz789'")
+	require.Contains(t, body, `data-ads-cta="hero"`)
+	require.Contains(t, body, `window.congridTrackEvent("publisher_onboarding_cta"`)
 }

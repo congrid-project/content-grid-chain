@@ -1,0 +1,126 @@
+{{define "for-publishers.html"}}{{template "layout" .}}{{end}}
+
+{{define "main"}}
+<section class="hero">
+  <div class="container">
+    <div class="pill">{{t "Open Website Discovery Network"}}</div>
+    <h1>{{t "Grow your independent website with content-matched reader discovery"}}</h1>
+    <p class="lead">
+      {{t "Congrid connects independent blogs, publications, and niche websites through shared recommendation modules. Register your domain with zero registration fee and reach readers already interested in your topic."}}
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="/publishers" data-ads-cta="hero">{{t "Register your website →"}}</a>
+      <a class="btn btn-outline" href="#how-it-works">{{t "How it works"}}</a>
+    </div>
+
+    <div class="grid cards">
+      <div class="card">
+        <h3>{{t "Reach relevant readers"}}</h3>
+        <p>
+          {{t "Content similarity matching pairs your website with related member sites so readers discover you alongside topics they already care about."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "Lightweight HTML integration"}}</h3>
+        <p>
+          {{t "Place a clean SVG member badge and plain HTML recommendation links on your homepage. No heavy third-party ad scripts or popups."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "Zero registration fee"}}</h3>
+        <p>
+          {{t "Built for independent publishers and bloggers. Join an open cross-discovery network with no ad-network middlemen."}}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how-it-works">
+  <div class="container">
+    <h2>{{t "How it works in 3 simple steps"}}</h2>
+    <div class="grid cards">
+      <div class="card">
+        <h3>{{t "1. Generate your embed snippet"}}</h3>
+        <p>
+          {{t "Visit the publisher onboarding page and enter your website domain to generate your lightweight HTML member badge snippet."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "2. Add the badge to your homepage"}}</h3>
+        <p>
+          {{t "Place the static SVG badge and recommendation block on your homepage so the network can verify domain ownership automatically."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "3. Get discovered on related sites"}}</h3>
+        <p>
+          {{t "Once verified, your site is indexed by homepage content similarity and becomes eligible to appear on related member websites."}}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2>{{t "Frequently asked questions"}}</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>{{t "Who is Congrid built for?"}}</h3>
+        <p>
+          {{t "Independent blogs, technical publications, newsletters, and niche content websites looking for organic reader discovery beyond search engines."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "Will the badge slow down my site?"}}</h3>
+        <p>
+          {{t "No. The member badge is a tiny static 32×32 SVG image paired with standard HTML links using rel=\"nofollow\"."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "How much does it cost to join?"}}</h3>
+        <p>
+          {{t "Registering your domain as a publisher has zero registration fee."}}
+        </p>
+      </div>
+      <div class="card">
+        <h3>{{t "How are websites matched?"}}</h3>
+        <p>
+          {{t "Member sites are matched by homepage content similarity so recommendations stay genuinely relevant to your audience."}}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card">
+      <h2>{{t "Ready to connect your website with new readers?"}}</h2>
+      <p class="muted">
+        {{t "Start publisher onboarding in minutes with a lightweight homepage badge and zero registration fee."}}
+      </p>
+      <div class="hero-actions" style="margin-top:16px;">
+        <a class="btn" href="/publishers" data-ads-cta="bottom">{{t "Start publisher onboarding →"}}</a>
+        <a class="btn btn-outline" href="/docs">{{t "Read the publisher guide"}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  document.querySelectorAll("[data-ads-cta]").forEach((el) => {
+    el.addEventListener("click", () => {
+      if (typeof window.congridTrackEvent === "function") {
+        window.congridTrackEvent("publisher_onboarding_cta", {
+          placement: el.getAttribute("data-ads-cta") || "unknown"
+        });
+      }
+    });
+  });
+})();
+</script>
+{{end}}

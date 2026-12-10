@@ -2,14 +2,32 @@
 <!doctype html>
 <html lang="{{if .ContentLanguage}}{{.ContentLanguage}}{{else}}{{language}}{{end}}">
   <head>
+    {{$adsID := .GoogleAds.TagID}}{{if not $adsID}}{{$adsID = "AW-18517274722"}}{{end}}
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18517274722"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{$adsID}}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
-      gtag('config', 'AW-18517274722');
+      gtag('config', '{{$adsID}}');
+      window.CongridAds = {
+        tagId: '{{$adsID}}',
+        leadLabel: '{{.GoogleAds.LeadLabel}}',
+        registerLabel: '{{.GoogleAds.RegisterLabel}}'
+      };
+      window.congridTrackEvent = function(eventName, params, conversionKind) {
+        if (typeof window.gtag !== 'function') return;
+        try {
+          window.gtag('event', eventName, params || {});
+          var label = '';
+          if (conversionKind === 'lead') label = window.CongridAds.leadLabel;
+          if (conversionKind === 'register') label = window.CongridAds.registerLabel;
+          if (label) {
+            var sendTo = label.indexOf('/') !== -1 ? label : (window.CongridAds.tagId + '/' + label);
+            window.gtag('event', 'conversion', { send_to: sendTo });
+          }
+        } catch (_) {}
+      };
     </script>
     {{template "head" .}}
   </head>

@@ -6,9 +6,9 @@
       <span>Congrid</span>
     </a>
     <nav class="links" aria-label='{{t "Primary"}}'>
-      <a href="/airdrop" {{if eq .Path "/airdrop"}}aria-current="page"{{end}}>{{t "Airdrop"}}</a>
+      {{if not .MinimalNav}}<a href="/airdrop" {{if eq .Path "/airdrop"}}aria-current="page"{{end}}>{{t "Airdrop"}}</a>{{end}}
       <a href="/publishers" {{if eq .Path "/publishers"}}aria-current="page"{{end}}>{{t "Publishers"}}</a>
-      <a href="/verifiers" {{if eq .Path "/verifiers"}}aria-current="page"{{end}}>{{t "Verifiers"}}</a>
+      {{if not .MinimalNav}}<a href="/verifiers" {{if eq .Path "/verifiers"}}aria-current="page"{{end}}>{{t "Verifiers"}}</a>{{end}}
       <a href="/docs" {{if eq .Path "/docs"}}aria-current="page"{{end}}>{{t "Guides"}}</a>
       <a href="/blog" {{if eq .Path "/blog"}}aria-current="page"{{end}}>{{t "Blog"}}</a>
     </nav>

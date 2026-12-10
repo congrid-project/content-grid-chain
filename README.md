@@ -139,6 +139,8 @@ Then run `verifierd` to process assignments and participate in drand delivery. U
 
 Follow the [verifierd guide](docs/verifierd.md) for configuration, keys, fees, and health checks. For a containerized node plus verifier stack, see the [Docker operator guide](docs/docker-operator.md).
 
+Windows users can use the [offline installer and native verifier controller](docs/verifier-windows.md).
+
 ### Run a full node or validator
 
 Use the official binary, genesis, and peer list for a public network. The [production runbook](docs/runbook.md) covers node health and incident handling; the [launch checklist](docs/launch-checklist.md) describes release readiness. Consensus validators join through the standard Cosmos `gentx` flow at genesis or `tx staking create-validator` after launch.
